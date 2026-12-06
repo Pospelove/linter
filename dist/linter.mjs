@@ -3894,17 +3894,17 @@ var require_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    function visit_(key, node, visitor, path19) {
-      const ctrl = callVisitor(key, node, visitor, path19);
+    function visit_(key, node, visitor, path20) {
+      const ctrl = callVisitor(key, node, visitor, path20);
       if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
-        replaceNode(key, path19, ctrl);
-        return visit_(key, ctrl, visitor, path19);
+        replaceNode(key, path20, ctrl);
+        return visit_(key, ctrl, visitor, path20);
       }
       if (typeof ctrl !== "symbol") {
         if (identity.isCollection(node)) {
-          path19 = Object.freeze(path19.concat(node));
+          path20 = Object.freeze(path20.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = visit_(i, node.items[i], visitor, path19);
+            const ci = visit_(i, node.items[i], visitor, path20);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -3915,13 +3915,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path19 = Object.freeze(path19.concat(node));
-          const ck = visit_("key", node.key, visitor, path19);
+          path20 = Object.freeze(path20.concat(node));
+          const ck = visit_("key", node.key, visitor, path20);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = visit_("value", node.value, visitor, path19);
+          const cv = visit_("value", node.value, visitor, path20);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -3942,17 +3942,17 @@ var require_visit = __commonJS({
     visitAsync.BREAK = BREAK;
     visitAsync.SKIP = SKIP;
     visitAsync.REMOVE = REMOVE;
-    async function visitAsync_(key, node, visitor, path19) {
-      const ctrl = await callVisitor(key, node, visitor, path19);
+    async function visitAsync_(key, node, visitor, path20) {
+      const ctrl = await callVisitor(key, node, visitor, path20);
       if (identity.isNode(ctrl) || identity.isPair(ctrl)) {
-        replaceNode(key, path19, ctrl);
-        return visitAsync_(key, ctrl, visitor, path19);
+        replaceNode(key, path20, ctrl);
+        return visitAsync_(key, ctrl, visitor, path20);
       }
       if (typeof ctrl !== "symbol") {
         if (identity.isCollection(node)) {
-          path19 = Object.freeze(path19.concat(node));
+          path20 = Object.freeze(path20.concat(node));
           for (let i = 0; i < node.items.length; ++i) {
-            const ci = await visitAsync_(i, node.items[i], visitor, path19);
+            const ci = await visitAsync_(i, node.items[i], visitor, path20);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -3963,13 +3963,13 @@ var require_visit = __commonJS({
             }
           }
         } else if (identity.isPair(node)) {
-          path19 = Object.freeze(path19.concat(node));
-          const ck = await visitAsync_("key", node.key, visitor, path19);
+          path20 = Object.freeze(path20.concat(node));
+          const ck = await visitAsync_("key", node.key, visitor, path20);
           if (ck === BREAK)
             return BREAK;
           else if (ck === REMOVE)
             node.key = null;
-          const cv = await visitAsync_("value", node.value, visitor, path19);
+          const cv = await visitAsync_("value", node.value, visitor, path20);
           if (cv === BREAK)
             return BREAK;
           else if (cv === REMOVE)
@@ -3996,23 +3996,23 @@ var require_visit = __commonJS({
       }
       return visitor;
     }
-    function callVisitor(key, node, visitor, path19) {
+    function callVisitor(key, node, visitor, path20) {
       if (typeof visitor === "function")
-        return visitor(key, node, path19);
+        return visitor(key, node, path20);
       if (identity.isMap(node))
-        return visitor.Map?.(key, node, path19);
+        return visitor.Map?.(key, node, path20);
       if (identity.isSeq(node))
-        return visitor.Seq?.(key, node, path19);
+        return visitor.Seq?.(key, node, path20);
       if (identity.isPair(node))
-        return visitor.Pair?.(key, node, path19);
+        return visitor.Pair?.(key, node, path20);
       if (identity.isScalar(node))
-        return visitor.Scalar?.(key, node, path19);
+        return visitor.Scalar?.(key, node, path20);
       if (identity.isAlias(node))
-        return visitor.Alias?.(key, node, path19);
+        return visitor.Alias?.(key, node, path20);
       return void 0;
     }
-    function replaceNode(key, path19, node) {
-      const parent = path19[path19.length - 1];
+    function replaceNode(key, path20, node) {
+      const parent = path20[path20.length - 1];
       if (identity.isCollection(parent)) {
         parent.items[key] = node;
       } else if (identity.isPair(parent)) {
@@ -4624,10 +4624,10 @@ var require_Collection = __commonJS({
     var createNode = require_createNode();
     var identity = require_identity();
     var Node2 = require_Node();
-    function collectionFromPath(schema, path19, value) {
+    function collectionFromPath(schema, path20, value) {
       let v = value;
-      for (let i = path19.length - 1; i >= 0; --i) {
-        const k = path19[i];
+      for (let i = path20.length - 1; i >= 0; --i) {
+        const k = path20[i];
         if (typeof k === "number" && Number.isInteger(k) && k >= 0) {
           const a = [];
           a[k] = v;
@@ -4646,7 +4646,7 @@ var require_Collection = __commonJS({
         sourceObjects: /* @__PURE__ */ new Map()
       });
     }
-    var isEmptyPath = (path19) => path19 == null || typeof path19 === "object" && !!path19[Symbol.iterator]().next().done;
+    var isEmptyPath = (path20) => path20 == null || typeof path20 === "object" && !!path20[Symbol.iterator]().next().done;
     var Collection = class extends Node2.NodeBase {
       constructor(type, schema) {
         super(type);
@@ -4676,11 +4676,11 @@ var require_Collection = __commonJS({
        * be a Pair instance or a `{ key, value }` object, which may not have a key
        * that already exists in the map.
        */
-      addIn(path19, value) {
-        if (isEmptyPath(path19))
+      addIn(path20, value) {
+        if (isEmptyPath(path20))
           this.add(value);
         else {
-          const [key, ...rest] = path19;
+          const [key, ...rest] = path20;
           const node = this.get(key, true);
           if (identity.isCollection(node))
             node.addIn(rest, value);
@@ -4694,8 +4694,8 @@ var require_Collection = __commonJS({
        * Removes a value from the collection.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path19) {
-        const [key, ...rest] = path19;
+      deleteIn(path20) {
+        const [key, ...rest] = path20;
         if (rest.length === 0)
           return this.delete(key);
         const node = this.get(key, true);
@@ -4709,8 +4709,8 @@ var require_Collection = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path19, keepScalar) {
-        const [key, ...rest] = path19;
+      getIn(path20, keepScalar) {
+        const [key, ...rest] = path20;
         const node = this.get(key, true);
         if (rest.length === 0)
           return !keepScalar && identity.isScalar(node) ? node.value : node;
@@ -4728,8 +4728,8 @@ var require_Collection = __commonJS({
       /**
        * Checks if the collection includes a value with the key `key`.
        */
-      hasIn(path19) {
-        const [key, ...rest] = path19;
+      hasIn(path20) {
+        const [key, ...rest] = path20;
         if (rest.length === 0)
           return this.has(key);
         const node = this.get(key, true);
@@ -4739,8 +4739,8 @@ var require_Collection = __commonJS({
        * Sets a value in this collection. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path19, value) {
-        const [key, ...rest] = path19;
+      setIn(path20, value) {
+        const [key, ...rest] = path20;
         if (rest.length === 0) {
           this.set(key, value);
         } else {
@@ -7255,9 +7255,9 @@ var require_Document = __commonJS({
           this.contents.add(value);
       }
       /** Adds a value to the document. */
-      addIn(path19, value) {
+      addIn(path20, value) {
         if (assertCollection(this.contents))
-          this.contents.addIn(path19, value);
+          this.contents.addIn(path20, value);
       }
       /**
        * Create a new `Alias` node, ensuring that the target `node` has the required anchor.
@@ -7332,14 +7332,14 @@ var require_Document = __commonJS({
        * Removes a value from the document.
        * @returns `true` if the item was found and removed.
        */
-      deleteIn(path19) {
-        if (Collection.isEmptyPath(path19)) {
+      deleteIn(path20) {
+        if (Collection.isEmptyPath(path20)) {
           if (this.contents == null)
             return false;
           this.contents = null;
           return true;
         }
-        return assertCollection(this.contents) ? this.contents.deleteIn(path19) : false;
+        return assertCollection(this.contents) ? this.contents.deleteIn(path20) : false;
       }
       /**
        * Returns item at `key`, or `undefined` if not found. By default unwraps
@@ -7354,10 +7354,10 @@ var require_Document = __commonJS({
        * scalar values from their surrounding node; to disable set `keepScalar` to
        * `true` (collections are always returned intact).
        */
-      getIn(path19, keepScalar) {
-        if (Collection.isEmptyPath(path19))
+      getIn(path20, keepScalar) {
+        if (Collection.isEmptyPath(path20))
           return !keepScalar && identity.isScalar(this.contents) ? this.contents.value : this.contents;
-        return identity.isCollection(this.contents) ? this.contents.getIn(path19, keepScalar) : void 0;
+        return identity.isCollection(this.contents) ? this.contents.getIn(path20, keepScalar) : void 0;
       }
       /**
        * Checks if the document includes a value with the key `key`.
@@ -7368,10 +7368,10 @@ var require_Document = __commonJS({
       /**
        * Checks if the document includes a value at `path`.
        */
-      hasIn(path19) {
-        if (Collection.isEmptyPath(path19))
+      hasIn(path20) {
+        if (Collection.isEmptyPath(path20))
           return this.contents !== void 0;
-        return identity.isCollection(this.contents) ? this.contents.hasIn(path19) : false;
+        return identity.isCollection(this.contents) ? this.contents.hasIn(path20) : false;
       }
       /**
        * Sets a value in this document. For `!!set`, `value` needs to be a
@@ -7388,13 +7388,13 @@ var require_Document = __commonJS({
        * Sets a value in this document. For `!!set`, `value` needs to be a
        * boolean to add/remove the item from the set.
        */
-      setIn(path19, value) {
-        if (Collection.isEmptyPath(path19)) {
+      setIn(path20, value) {
+        if (Collection.isEmptyPath(path20)) {
           this.contents = value;
         } else if (this.contents == null) {
-          this.contents = Collection.collectionFromPath(this.schema, Array.from(path19), value);
+          this.contents = Collection.collectionFromPath(this.schema, Array.from(path20), value);
         } else if (assertCollection(this.contents)) {
-          this.contents.setIn(path19, value);
+          this.contents.setIn(path20, value);
         }
       }
       /**
@@ -9355,9 +9355,9 @@ var require_cst_visit = __commonJS({
     visit.BREAK = BREAK;
     visit.SKIP = SKIP;
     visit.REMOVE = REMOVE;
-    visit.itemAtPath = (cst, path19) => {
+    visit.itemAtPath = (cst, path20) => {
       let item = cst;
-      for (const [field, index] of path19) {
+      for (const [field, index] of path20) {
         const tok = item?.[field];
         if (tok && "items" in tok) {
           item = tok.items[index];
@@ -9366,23 +9366,23 @@ var require_cst_visit = __commonJS({
       }
       return item;
     };
-    visit.parentCollection = (cst, path19) => {
-      const parent = visit.itemAtPath(cst, path19.slice(0, -1));
-      const field = path19[path19.length - 1][0];
+    visit.parentCollection = (cst, path20) => {
+      const parent = visit.itemAtPath(cst, path20.slice(0, -1));
+      const field = path20[path20.length - 1][0];
       const coll = parent?.[field];
       if (coll && "items" in coll)
         return coll;
       throw new Error("Parent collection not found");
     };
-    function _visit(path19, item, visitor) {
-      let ctrl = visitor(item, path19);
+    function _visit(path20, item, visitor) {
+      let ctrl = visitor(item, path20);
       if (typeof ctrl === "symbol")
         return ctrl;
       for (const field of ["key", "value"]) {
         const token = item[field];
         if (token && "items" in token) {
           for (let i = 0; i < token.items.length; ++i) {
-            const ci = _visit(Object.freeze(path19.concat([[field, i]])), token.items[i], visitor);
+            const ci = _visit(Object.freeze(path20.concat([[field, i]])), token.items[i], visitor);
             if (typeof ci === "number")
               i = ci - 1;
             else if (ci === BREAK)
@@ -9393,10 +9393,10 @@ var require_cst_visit = __commonJS({
             }
           }
           if (typeof ctrl === "function" && field === "key")
-            ctrl = ctrl(item, path19);
+            ctrl = ctrl(item, path20);
         }
       }
-      return typeof ctrl === "function" ? ctrl(item, path19) : ctrl;
+      return typeof ctrl === "function" ? ctrl(item, path20) : ctrl;
     }
     exports.visit = visit;
   }
@@ -10698,14 +10698,14 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              const fs22 = this.flowScalar(this.type);
+              const fs23 = this.flowScalar(this.type);
               if (atNextItem || it.value) {
-                map.items.push({ start, key: fs22, sep: [] });
+                map.items.push({ start, key: fs23, sep: [] });
                 this.onKeyLine = true;
               } else if (it.sep) {
-                this.stack.push(fs22);
+                this.stack.push(fs23);
               } else {
-                Object.assign(it, { key: fs22, sep: [] });
+                Object.assign(it, { key: fs23, sep: [] });
                 this.onKeyLine = true;
               }
               return;
@@ -10833,13 +10833,13 @@ var require_parser = __commonJS({
             case "scalar":
             case "single-quoted-scalar":
             case "double-quoted-scalar": {
-              const fs22 = this.flowScalar(this.type);
+              const fs23 = this.flowScalar(this.type);
               if (!it || it.value)
-                fc.items.push({ start: [], key: fs22, sep: [] });
+                fc.items.push({ start: [], key: fs23, sep: [] });
               else if (it.sep)
-                this.stack.push(fs22);
+                this.stack.push(fs23);
               else
-                Object.assign(it, { key: fs22, sep: [] });
+                Object.assign(it, { key: fs23, sep: [] });
               return;
             }
             case "flow-map-end":
@@ -11921,10 +11921,10 @@ var require_src2 = __commonJS({
     var fs_1 = __require("fs");
     var debug_1 = __importDefault(require_src());
     var log = debug_1.default("@kwsites/file-exists");
-    function check(path19, isFile, isDirectory) {
-      log(`checking %s`, path19);
+    function check(path20, isFile, isDirectory) {
+      log(`checking %s`, path20);
       try {
-        const stat = fs_1.statSync(path19);
+        const stat = fs_1.statSync(path20);
         if (stat.isFile() && isFile) {
           log(`[OK] path represents a file`);
           return true;
@@ -11944,8 +11944,8 @@ var require_src2 = __commonJS({
         throw e;
       }
     }
-    function exists2(path19, type = exports.READABLE) {
-      return check(path19, (type & exports.FILE) > 0, (type & exports.FOLDER) > 0);
+    function exists2(path20, type = exports.READABLE) {
+      return check(path20, (type & exports.FILE) > 0, (type & exports.FOLDER) > 0);
     }
     exports.exists = exists2;
     exports.FILE = 1;
@@ -12009,8 +12009,8 @@ var require_dist3 = __commonJS({
 });
 
 // linter.ts
-import fs21 from "fs";
-import path18 from "path";
+import fs22 from "fs";
+import path19 from "path";
 import { fileURLToPath } from "url";
 import { spawnSync as spawnSync4, execSync } from "child_process";
 
@@ -15126,12 +15126,12 @@ function encodeURIPath(str2) {
   return str2.replace(/[^A-Za-z0-9\-._~!$&'()*+,;=:@]+/g, encodeURIComponent);
 }
 var EMPTY = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.create(null));
-var createPathTagFunction = (pathEncoder = encodeURIPath) => function path19(statics, ...params) {
+var createPathTagFunction = (pathEncoder = encodeURIPath) => function path20(statics, ...params) {
   if (statics.length === 1)
     return statics[0];
   let postPath = false;
   const invalidSegments = [];
-  const path20 = statics.reduce((previousValue, currentValue, index) => {
+  const path21 = statics.reduce((previousValue, currentValue, index) => {
     if (/[?#]/.test(currentValue)) {
       postPath = true;
     }
@@ -15148,7 +15148,7 @@ var createPathTagFunction = (pathEncoder = encodeURIPath) => function path19(sta
     }
     return previousValue + currentValue + (index === params.length ? "" : encoded);
   }, "");
-  const pathOnly = path20.split(/[?#]/, 1)[0];
+  const pathOnly = path21.split(/[?#]/, 1)[0];
   const invalidSegmentPattern = /(?<=^|\/)(?:\.|%2e){1,2}(?=\/|$)/gi;
   let match;
   while ((match = invalidSegmentPattern.exec(pathOnly)) !== null) {
@@ -15169,10 +15169,10 @@ var createPathTagFunction = (pathEncoder = encodeURIPath) => function path19(sta
     }, "");
     throw new OpenAIError(`Path parameters result in path with invalid segments:
 ${invalidSegments.map((e) => e.error).join("\n")}
-${path20}
+${path21}
 ${underline}`);
   }
-  return path20;
+  return path21;
 };
 var path7 = /* @__PURE__ */ createPathTagFunction(encodeURIPath);
 
@@ -20145,9 +20145,9 @@ var OpenAI = class {
     this.apiKey = token;
     return true;
   }
-  buildURL(path19, query, defaultBaseURL) {
+  buildURL(path20, query, defaultBaseURL) {
     const baseURL = !__classPrivateFieldGet(this, _OpenAI_instances, "m", _OpenAI_baseURLOverridden).call(this) && defaultBaseURL || this.baseURL;
-    const url = isAbsoluteURL(path19) ? new URL(path19) : new URL(baseURL + (baseURL.endsWith("/") && path19.startsWith("/") ? path19.slice(1) : path19));
+    const url = isAbsoluteURL(path20) ? new URL(path20) : new URL(baseURL + (baseURL.endsWith("/") && path20.startsWith("/") ? path20.slice(1) : path20));
     const defaultQuery = this.defaultQuery();
     const pathQuery = Object.fromEntries(url.searchParams);
     if (!isEmptyObj(defaultQuery) || !isEmptyObj(pathQuery)) {
@@ -20172,24 +20172,24 @@ var OpenAI = class {
    */
   async prepareRequest(request, { url, options }) {
   }
-  get(path19, opts) {
-    return this.methodRequest("get", path19, opts);
+  get(path20, opts) {
+    return this.methodRequest("get", path20, opts);
   }
-  post(path19, opts) {
-    return this.methodRequest("post", path19, opts);
+  post(path20, opts) {
+    return this.methodRequest("post", path20, opts);
   }
-  patch(path19, opts) {
-    return this.methodRequest("patch", path19, opts);
+  patch(path20, opts) {
+    return this.methodRequest("patch", path20, opts);
   }
-  put(path19, opts) {
-    return this.methodRequest("put", path19, opts);
+  put(path20, opts) {
+    return this.methodRequest("put", path20, opts);
   }
-  delete(path19, opts) {
-    return this.methodRequest("delete", path19, opts);
+  delete(path20, opts) {
+    return this.methodRequest("delete", path20, opts);
   }
-  methodRequest(method, path19, opts) {
+  methodRequest(method, path20, opts) {
     return this.request(Promise.resolve(opts).then((opts2) => {
-      return { method, path: path19, ...opts2 };
+      return { method, path: path20, ...opts2 };
     }));
   }
   request(options, remainingRetries = null) {
@@ -20307,8 +20307,8 @@ var OpenAI = class {
     }));
     return { response, options, controller, requestLogID, retryOfRequestLogID, startTime };
   }
-  getAPIList(path19, Page2, opts) {
-    return this.requestAPIList(Page2, opts && "then" in opts ? opts.then((opts2) => ({ method: "get", path: path19, ...opts2 })) : { method: "get", path: path19, ...opts });
+  getAPIList(path20, Page2, opts) {
+    return this.requestAPIList(Page2, opts && "then" in opts ? opts.then((opts2) => ({ method: "get", path: path20, ...opts2 })) : { method: "get", path: path20, ...opts });
   }
   requestAPIList(Page2, options) {
     const request = this.makeRequest(options, null, void 0);
@@ -20399,8 +20399,8 @@ var OpenAI = class {
   }
   async buildRequest(inputOptions, { retryCount = 0 } = {}) {
     const options = { ...inputOptions };
-    const { method, path: path19, query, defaultBaseURL } = options;
-    const url = this.buildURL(path19, query, defaultBaseURL);
+    const { method, path: path20, query, defaultBaseURL } = options;
+    const url = this.buildURL(path20, query, defaultBaseURL);
     if ("timeout" in options)
       validatePositiveInteger("timeout", options.timeout);
     options.timeout = options.timeout ?? this.timeout;
@@ -22243,8 +22243,8 @@ function pathspec(...paths) {
   cache.set(key, paths);
   return key;
 }
-function isPathSpec(path19) {
-  return path19 instanceof String && cache.has(path19);
+function isPathSpec(path20) {
+  return path20 instanceof String && cache.has(path20);
 }
 function toPaths(pathSpec) {
   return cache.get(pathSpec) || [];
@@ -22330,8 +22330,8 @@ function toLinesWithContent(input = "", trimmed2 = true, separator = "\n") {
 function forEachLineWithContent(input, callback) {
   return toLinesWithContent(input, true).map((line) => callback(line));
 }
-function folderExists(path19) {
-  return (0, import_file_exists.exists)(path19, import_file_exists.FOLDER);
+function folderExists(path20) {
+  return (0, import_file_exists.exists)(path20, import_file_exists.FOLDER);
 }
 function append(target, item) {
   if (Array.isArray(target)) {
@@ -22722,8 +22722,8 @@ function checkIsRepoRootTask() {
     commands,
     format: "utf-8",
     onError,
-    parser(path19) {
-      return /^\.(git)?$/.test(path19.trim());
+    parser(path20) {
+      return /^\.(git)?$/.test(path20.trim());
     }
   };
 }
@@ -23157,11 +23157,11 @@ function parseGrep(grep) {
   const paths = /* @__PURE__ */ new Set();
   const results = {};
   forEachLineWithContent(grep, (input) => {
-    const [path19, line, preview] = input.split(NULL2);
-    paths.add(path19);
-    (results[path19] = results[path19] || []).push({
+    const [path20, line, preview] = input.split(NULL2);
+    paths.add(path20);
+    (results[path20] = results[path20] || []).push({
       line: asNumber(line),
-      path: path19,
+      path: path20,
       preview
     });
   });
@@ -23924,14 +23924,14 @@ var init_hash_object = __esm({
     init_task();
   }
 });
-function parseInit(bare, path19, text) {
+function parseInit(bare, path20, text) {
   const response = String(text).trim();
   let result;
   if (result = initResponseRegex.exec(response)) {
-    return new InitSummary(bare, path19, false, result[1]);
+    return new InitSummary(bare, path20, false, result[1]);
   }
   if (result = reInitResponseRegex.exec(response)) {
-    return new InitSummary(bare, path19, true, result[1]);
+    return new InitSummary(bare, path20, true, result[1]);
   }
   let gitDir = "";
   const tokens = response.split(" ");
@@ -23942,7 +23942,7 @@ function parseInit(bare, path19, text) {
       break;
     }
   }
-  return new InitSummary(bare, path19, /^re/i.test(response), gitDir);
+  return new InitSummary(bare, path20, /^re/i.test(response), gitDir);
 }
 var InitSummary;
 var initResponseRegex;
@@ -23951,9 +23951,9 @@ var init_InitSummary = __esm({
   "src/lib/responses/InitSummary.ts"() {
     "use strict";
     InitSummary = class {
-      constructor(bare, path19, existing, gitDir) {
+      constructor(bare, path20, existing, gitDir) {
         this.bare = bare;
-        this.path = path19;
+        this.path = path20;
         this.existing = existing;
         this.gitDir = gitDir;
       }
@@ -23965,7 +23965,7 @@ var init_InitSummary = __esm({
 function hasBareCommand(command) {
   return command.includes(bareCommand);
 }
-function initTask(bare = false, path19, customArgs) {
+function initTask(bare = false, path20, customArgs) {
   const commands = ["init", ...customArgs];
   if (bare && !hasBareCommand(commands)) {
     commands.splice(1, 0, bareCommand);
@@ -23974,7 +23974,7 @@ function initTask(bare = false, path19, customArgs) {
     commands,
     format: "utf-8",
     parser(text) {
-      return parseInit(commands.includes("--bare"), path19, text);
+      return parseInit(commands.includes("--bare"), path20, text);
     }
   };
 }
@@ -24785,12 +24785,12 @@ var init_FileStatusSummary = __esm({
     "use strict";
     fromPathRegex = /^(.+)\0(.+)$/;
     FileStatusSummary = class {
-      constructor(path19, index, working_dir) {
-        this.path = path19;
+      constructor(path20, index, working_dir) {
+        this.path = path20;
         this.index = index;
         this.working_dir = working_dir;
         if (index === "R" || working_dir === "R") {
-          const detail = fromPathRegex.exec(path19) || [null, path19, path19];
+          const detail = fromPathRegex.exec(path20) || [null, path20, path20];
           this.from = detail[2] || "";
           this.path = detail[1] || "";
         }
@@ -24821,14 +24821,14 @@ function splitLine(result, lineStr) {
     default:
       return;
   }
-  function data(index, workingDir, path19) {
+  function data(index, workingDir, path20) {
     const raw = `${index}${workingDir}`;
     const handler = parsers6.get(raw);
     if (handler) {
-      handler(result, path19);
+      handler(result, path20);
     }
     if (raw !== "##" && raw !== "!!") {
-      result.files.push(new FileStatusSummary(path19, index, workingDir));
+      result.files.push(new FileStatusSummary(path20, index, workingDir));
     }
   }
 }
@@ -25140,9 +25140,9 @@ var init_simple_git_api = __esm({
           next
         );
       }
-      hashObject(path19, write) {
+      hashObject(path20, write) {
         return this._runTask(
-          hashObjectTask(path19, write === true),
+          hashObjectTask(path20, write === true),
           trailingFunctionArgument(arguments)
         );
       }
@@ -25796,8 +25796,8 @@ __export(sub_module_exports, {
   subModuleTask: () => subModuleTask,
   updateSubModuleTask: () => updateSubModuleTask
 });
-function addSubModuleTask(repo, path19) {
-  return subModuleTask(["add", repo, path19]);
+function addSubModuleTask(repo, path20) {
+  return subModuleTask(["add", repo, path20]);
 }
 function initSubModuleTask(customArgs) {
   return subModuleTask(["init", ...customArgs]);
@@ -26127,8 +26127,8 @@ var require_git = __commonJS2({
       }
       return this._runTask(straightThroughStringTask2(command, this._trimmed), next);
     };
-    Git2.prototype.submoduleAdd = function(repo, path19, then) {
-      return this._runTask(addSubModuleTask2(repo, path19), trailingFunctionArgument2(arguments));
+    Git2.prototype.submoduleAdd = function(repo, path20, then) {
+      return this._runTask(addSubModuleTask2(repo, path20), trailingFunctionArgument2(arguments));
     };
     Git2.prototype.submoduleUpdate = function(args, then) {
       return this._runTask(
@@ -26749,70 +26749,7 @@ var BaseFileSource = class {
   }
 };
 
-// file-sources/all-files-source.ts
-var AllFilesSource = class extends BaseFileSource {
-  #includePatterns;
-  #excludePatterns;
-  constructor(repoRoot, options = {}) {
-    super(repoRoot, options);
-    const include = options["include"];
-    this.#includePatterns = Array.isArray(include) ? include.filter((i) => typeof i === "string") : typeof include === "string" ? [include] : [];
-    const exclude = options["exclude"];
-    this.#excludePatterns = Array.isArray(exclude) ? exclude.filter((i) => typeof i === "string") : typeof exclude === "string" ? [exclude] : [];
-    this.name = "All tracked files";
-  }
-  async resolve() {
-    const files = (await this.#listFiles()).filter((rel) => {
-      if (this.#includePatterns.length > 0 && !this.#includePatterns.some((p) => matchGlob(p, rel))) return false;
-      if (this.#excludePatterns.some((p) => matchGlob(p, rel))) return false;
-      return true;
-    }).map((f) => path15.resolve(this.repoRoot, f));
-    const existing = await Promise.all(
-      files.map(async (filePath) => {
-        try {
-          await fs18.promises.access(filePath, fs18.constants.F_OK);
-          return filePath;
-        } catch {
-          return null;
-        }
-      })
-    );
-    return existing.filter((filePath) => filePath !== null);
-  }
-  // Without git (a docker build whose context has no .git): every file under
-  // the root but .git and node_modules.
-  async #listFiles() {
-    try {
-      const output = await esm_default(this.repoRoot).raw(["ls-files"]);
-      return output.split("\n").filter((f) => f.trim() !== "");
-    } catch {
-      this.name = "All files (no git)";
-      return walk(this.repoRoot, "");
-    }
-  }
-  static getHelp() {
-    return {
-      name: "AllFilesSource",
-      description: "All git-tracked files in the repo (without git: all files but .git and node_modules). Typical use: manual full-repo check.",
-      options: 'include \u2014 glob pattern(s) to include (e.g. ["**/*.ts"]); exclude \u2014 glob pattern(s) to exclude'
-    };
-  }
-};
-async function walk(root, rel) {
-  const entries = await fs18.promises.readdir(path15.join(root, rel), { withFileTypes: true });
-  entries.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
-  const files = [];
-  for (const entry of entries) {
-    const child = rel ? `${rel}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) {
-      if (entry.name === ".git" || entry.name === "node_modules") continue;
-      files.push(...await walk(root, child));
-    } else if (entry.isFile()) {
-      files.push(child);
-    }
-  }
-  return files;
-}
+// file-sources/glob.ts
 function matchGlob(pattern, filePath) {
   const p = pattern.replace(/\\/g, "/");
   const f = filePath.replace(/\\/g, "/");
@@ -26837,6 +26774,47 @@ function matchGlob(pattern, filePath) {
   }
   return new RegExp(`^${regex}$`).test(f);
 }
+
+// file-sources/all-files-source.ts
+var AllFilesSource = class extends BaseFileSource {
+  #includePatterns;
+  #excludePatterns;
+  constructor(repoRoot, options = {}) {
+    super(repoRoot, options);
+    const include = options["include"];
+    this.#includePatterns = Array.isArray(include) ? include.filter((i) => typeof i === "string") : typeof include === "string" ? [include] : [];
+    const exclude = options["exclude"];
+    this.#excludePatterns = Array.isArray(exclude) ? exclude.filter((i) => typeof i === "string") : typeof exclude === "string" ? [exclude] : [];
+    this.name = "All tracked files";
+  }
+  async resolve() {
+    const git = esm_default(this.repoRoot);
+    const output = await git.raw(["ls-files"]);
+    const files = output.split("\n").filter((f) => f.trim() !== "").filter((rel) => {
+      if (this.#includePatterns.length > 0 && !this.#includePatterns.some((p) => matchGlob(p, rel))) return false;
+      if (this.#excludePatterns.some((p) => matchGlob(p, rel))) return false;
+      return true;
+    }).map((f) => path15.resolve(this.repoRoot, f));
+    const existing = await Promise.all(
+      files.map(async (filePath) => {
+        try {
+          await fs18.promises.access(filePath, fs18.constants.F_OK);
+          return filePath;
+        } catch {
+          return null;
+        }
+      })
+    );
+    return existing.filter((filePath) => filePath !== null);
+  }
+  static getHelp() {
+    return {
+      name: "AllFilesSource",
+      description: "All git-tracked files in the repo. Typical use: manual full-repo check.",
+      options: 'include \u2014 glob pattern(s) to include (e.g. ["**/*.ts"]); exclude \u2014 glob pattern(s) to exclude'
+    };
+  }
+};
 
 // file-sources/staged-files-source.ts
 import fs19 from "fs";
@@ -26945,6 +26923,51 @@ var DiffBaseSource = class extends BaseFileSource {
   }
 };
 
+// file-sources/file-system-source.ts
+import fs21 from "fs";
+import path18 from "path";
+var FileSystemSource = class extends BaseFileSource {
+  #includePatterns;
+  #excludePatterns;
+  constructor(repoRoot, options = {}) {
+    super(repoRoot, options);
+    this.#includePatterns = patterns(options["include"]);
+    this.#excludePatterns = patterns(options["exclude"]);
+    this.name = "Files on disk";
+  }
+  async resolve() {
+    const files = [];
+    await this.#walk("", files);
+    return files.map((rel) => path18.resolve(this.repoRoot, rel));
+  }
+  async #walk(rel, files) {
+    const entries = await fs21.promises.readdir(path18.join(this.repoRoot, rel), { withFileTypes: true });
+    entries.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    for (const entry of entries) {
+      const child = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) {
+        if (this.#excludePatterns.some((p) => matchGlob(p, `${child}/`))) continue;
+        await this.#walk(child, files);
+      } else if (entry.isFile()) {
+        if (this.#includePatterns.length > 0 && !this.#includePatterns.some((p) => matchGlob(p, child))) continue;
+        if (this.#excludePatterns.some((p) => matchGlob(p, child))) continue;
+        files.push(child);
+      }
+    }
+  }
+  static getHelp() {
+    return {
+      name: "FileSystemSource",
+      description: "All files on disk under the repo root, no git needed. Typical use: a build without .git (a docker build).",
+      options: 'include \u2014 glob pattern(s) to include (e.g. ["**/*.ts"]); exclude \u2014 glob pattern(s) to exclude (e.g. ["**/node_modules/**", ".git/**"]); a directory an exclude matches with a trailing "/" is not walked'
+    };
+  }
+};
+function patterns(value) {
+  if (Array.isArray(value)) return value.filter((p) => typeof p === "string");
+  return typeof value === "string" ? [value] : [];
+}
+
 // registry.ts
 var builtinChecks = {
   CrlfCheck,
@@ -26966,7 +26989,8 @@ var builtinChecks = {
 var builtinFileSources = {
   AllFilesSource,
   StagedFilesSource,
-  DiffBaseSource
+  DiffBaseSource,
+  FileSystemSource
 };
 var builtinRegistry = {
   ...builtinChecks,
@@ -26976,7 +27000,7 @@ var builtinRegistry = {
 // linter.ts
 var __filename = fileURLToPath(import.meta.url);
 var LINTER_VERSION = true ? "0.0.1" : "dev";
-var LINTER_COMMIT = true ? "b4712b9" : "unknown";
+var LINTER_COMMIT = true ? "aa0b497" : "unknown";
 var UPGRADE_URL = "https://raw.githubusercontent.com/skyrim-multiplayer/linter/main/dist/linter.mjs";
 var YARN_INSTALL_SPEC = "https://github.com/skyrim-multiplayer/linter#main";
 var getRepoRoot = () => {
@@ -26987,7 +27011,7 @@ var getRepoRoot = () => {
     console.warn("Warning: not a git repository, using cwd for repo root");
     return process.cwd();
   }
-  return path18.resolve(result.stdout.trim());
+  return path19.resolve(result.stdout.trim());
 };
 var REPO_ROOT = getRepoRoot();
 var resolveClass = async (entry) => {
@@ -27001,9 +27025,9 @@ var resolveClass = async (entry) => {
   return Cls;
 };
 var loadConfig = async (mode) => {
-  const configPath = path18.join(REPO_ROOT, "linter-config.json");
-  const config = JSON.parse(await fs21.promises.readFile(configPath, "utf-8"));
-  const toolsDir = config.toolsDir ? path18.resolve(REPO_ROOT, config.toolsDir) : path18.join(REPO_ROOT, "tools");
+  const configPath = path19.join(REPO_ROOT, "linter-config.json");
+  const config = JSON.parse(await fs22.promises.readFile(configPath, "utf-8"));
+  const toolsDir = config.toolsDir ? path19.resolve(REPO_ROOT, config.toolsDir) : path19.join(REPO_ROOT, "tools");
   const modeConfig = config.modes[mode];
   if (!modeConfig) {
     throw new Error(`Unknown mode "${mode}". Available: ${Object.keys(config.modes).join(", ")}`);
@@ -27091,8 +27115,8 @@ var shellQuote2 = (arg) => {
   return `"${arg.split("\\").join("\\\\").split('"').join('\\"')}"`;
 };
 var relPath = (file) => {
-  if (file.startsWith(REPO_ROOT + path18.sep)) {
-    return file.slice(REPO_ROOT.length + 1).split(path18.sep).join("/");
+  if (file.startsWith(REPO_ROOT + path19.sep)) {
+    return file.slice(REPO_ROOT.length + 1).split(path19.sep).join("/");
   }
   return file;
 };
@@ -27109,7 +27133,7 @@ var enforceInvariant = async (res, file) => {
       if (!finding.snippet && finding.startLine !== void 0 && finding.endLine !== void 0) {
         if (!fileLines) {
           try {
-            fileLines = fs21.readFileSync(file, "utf-8").split("\n");
+            fileLines = fs22.readFileSync(file, "utf-8").split("\n");
           } catch {
             fileLines = [];
           }
@@ -27315,23 +27339,23 @@ var installHook = () => {
     console.error("Not a git repository. Cannot install hook.");
     process.exit(1);
   }
-  const hooksDir = path18.resolve(REPO_ROOT, gitDirResult.stdout.trim(), "hooks");
-  const hookPath = path18.join(hooksDir, "pre-commit");
-  const relLinterPath = path18.relative(REPO_ROOT, __filename);
+  const hooksDir = path19.resolve(REPO_ROOT, gitDirResult.stdout.trim(), "hooks");
+  const hookPath = path19.join(hooksDir, "pre-commit");
+  const relLinterPath = path19.relative(REPO_ROOT, __filename);
   const hookContent = `#!/bin/sh
 node "${relLinterPath}" --fix --mode hook
 `;
-  if (fs21.existsSync(hookPath)) {
+  if (fs22.existsSync(hookPath)) {
     const backup = hookPath + ".bak";
-    fs21.copyFileSync(hookPath, backup);
-    console.log(`Existing pre-commit hook backed up to ${path18.basename(backup)}`);
+    fs22.copyFileSync(hookPath, backup);
+    console.log(`Existing pre-commit hook backed up to ${path19.basename(backup)}`);
   }
-  fs21.mkdirSync(hooksDir, { recursive: true });
-  fs21.writeFileSync(hookPath, hookContent, { mode: 493 });
-  console.log(`Installed pre-commit hook at ${path18.relative(REPO_ROOT, hookPath)}`);
+  fs22.mkdirSync(hooksDir, { recursive: true });
+  fs22.writeFileSync(hookPath, hookContent, { mode: 493 });
+  console.log(`Installed pre-commit hook at ${path19.relative(REPO_ROOT, hookPath)}`);
 };
 var detectInstallMethod = () => {
-  const sep = path18.sep;
+  const sep = path19.sep;
   if (__filename.includes(`${sep}yarn${sep}global${sep}node_modules${sep}`) && __filename.includes(`node_modules${sep}@skyrim-multiplayer${sep}linter`)) {
     return "yarn";
   }
@@ -27388,20 +27412,20 @@ var upgrade = () => {
         );
       } catch {
         try {
-          fs21.unlinkSync(tmpPath);
+          fs22.unlinkSync(tmpPath);
         } catch {
         }
         console.error("Download failed.");
         process.exit(1);
       }
-      const head = fs21.readFileSync(tmpPath, "utf-8").slice(0, 100);
+      const head = fs22.readFileSync(tmpPath, "utf-8").slice(0, 100);
       if (!head.startsWith("#!/")) {
-        fs21.unlinkSync(tmpPath);
+        fs22.unlinkSync(tmpPath);
         console.error("Downloaded file does not look like a valid linter bundle. Aborting.");
         process.exit(1);
       }
-      fs21.renameSync(tmpPath, __filename);
-      fs21.chmodSync(__filename, 493);
+      fs22.renameSync(tmpPath, __filename);
+      fs22.chmodSync(__filename, 493);
       console.log(`Updated ${__filename}`);
       try {
         execSync(`node "${__filename}" --version`, { stdio: "inherit" });
@@ -27469,8 +27493,8 @@ var printHelp = () => {
   console.log(lines.join("\n"));
 };
 var initConfig = () => {
-  const configPath = path18.join(REPO_ROOT, "linter-config.json");
-  if (fs21.existsSync(configPath)) {
+  const configPath = path19.join(REPO_ROOT, "linter-config.json");
+  if (fs22.existsSync(configPath)) {
     console.error(`linter-config.json already exists at ${configPath}`);
     process.exit(1);
   }
@@ -27489,8 +27513,8 @@ var initConfig = () => {
     },
     checks: checkEntries
   };
-  fs21.writeFileSync(configPath, JSON.stringify(config, null, 2) + "\n");
-  console.log(`Created ${path18.relative(REPO_ROOT, configPath)}`);
+  fs22.writeFileSync(configPath, JSON.stringify(config, null, 2) + "\n");
+  console.log(`Created ${path19.relative(REPO_ROOT, configPath)}`);
 };
 var buildPrd = (failedPairs, prdConfig, checkEntries, baseCommand) => {
   const project = prdConfig.project || "Project";
@@ -27843,7 +27867,7 @@ var buildPrd = (failedPairs, prdConfig, checkEntries, baseCommand) => {
     }
     let files;
     if (filesArg !== null) {
-      files = filesArg.map((f) => path18.isAbsolute(f) ? f : path18.resolve(REPO_ROOT, f));
+      files = filesArg.map((f) => path19.isAbsolute(f) ? f : path19.resolve(REPO_ROOT, f));
     } else {
       files = await fileSource.resolve();
     }
@@ -27893,7 +27917,7 @@ var buildPrd = (failedPairs, prdConfig, checkEntries, baseCommand) => {
         findings.sort((a, b) => (a.startLine ?? 0) - (b.startLine ?? 0));
         let fileLines = [];
         try {
-          fileLines = fs21.readFileSync(file, "utf-8").split("\n");
+          fileLines = fs22.readFileSync(file, "utf-8").split("\n");
         } catch {
           fileLines = [];
         }
@@ -27989,12 +28013,12 @@ var buildPrd = (failedPairs, prdConfig, checkEntries, baseCommand) => {
     console.log(`Completed in ${timeStr}`);
     if (outputPrdPath !== null) {
       const scriptPath = process.argv[1] ?? "";
-      const relScript = path18.relative(REPO_ROOT, scriptPath);
-      const insideRepo = scriptPath !== "" && relScript !== "" && !relScript.startsWith("..") && !path18.isAbsolute(relScript);
-      const baseCommand = insideRepo ? `node ${relScript.split(path18.sep).join("/")}` : "skymp-linter";
+      const relScript = path19.relative(REPO_ROOT, scriptPath);
+      const insideRepo = scriptPath !== "" && relScript !== "" && !relScript.startsWith("..") && !path19.isAbsolute(relScript);
+      const baseCommand = insideRepo ? `node ${relScript.split(path19.sep).join("/")}` : "skymp-linter";
       const prd = buildPrd(runResult.failedPairs || [], prdConfig, checkEntries, baseCommand);
-      const absOutputPrdPath = path18.isAbsolute(outputPrdPath) ? outputPrdPath : path18.resolve(process.cwd(), outputPrdPath);
-      fs21.writeFileSync(absOutputPrdPath, JSON.stringify(prd, null, 2) + "\n");
+      const absOutputPrdPath = path19.isAbsolute(outputPrdPath) ? outputPrdPath : path19.resolve(process.cwd(), outputPrdPath);
+      fs22.writeFileSync(absOutputPrdPath, JSON.stringify(prd, null, 2) + "\n");
       console.log(`PRD written to ${absOutputPrdPath}`);
     }
     if (files.length === 0) {

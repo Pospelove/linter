@@ -2,9 +2,10 @@ import fs from "fs";
 import path from "path";
 import simpleGit from "simple-git";
 import { BaseFileSource } from "./base-file-source.js";
+import { matchGlob } from "./glob.js";
 
 /**
- * Returns all tracked files in the repo; without git, all files but .git and node_modules.
+ * Returns all tracked files in the repo.
  * Typical use: manual full-repo check.
  *
  * Options:
@@ -33,7 +34,11 @@ export class AllFilesSource extends BaseFileSource {
   }
 
   override async resolve(): Promise<string[]> {
-    const files = (await this.#listFiles())
+    const git = simpleGit(this.repoRoot);
+    const output = await git.raw(["ls-files"]);
+    const files = output
+      .split("\n")
+      .filter((f) => f.trim() !== "")
       .filter((rel) => {
         if (this.#includePatterns.length > 0 && !this.#includePatterns.some((p) => matchGlob(p, rel))) return false;
         if (this.#excludePatterns.some((p) => matchGlob(p, rel))) return false;
@@ -55,64 +60,11 @@ export class AllFilesSource extends BaseFileSource {
     return existing.filter((filePath): filePath is string => filePath !== null);
   }
 
-  // Without git (a docker build whose context has no .git): every file under
-  // the root but .git and node_modules.
-  async #listFiles(): Promise<string[]> {
-    try {
-      const output = await simpleGit(this.repoRoot).raw(["ls-files"]);
-      return output.split("\n").filter((f) => f.trim() !== "");
-    } catch {
-      this.name = "All files (no git)";
-      return walk(this.repoRoot, "");
-    }
-  }
-
   static override getHelp() {
     return {
       name: "AllFilesSource",
-      description: "All git-tracked files in the repo (without git: all files but .git and node_modules). Typical use: manual full-repo check.",
+      description: "All git-tracked files in the repo. Typical use: manual full-repo check.",
       options: "include — glob pattern(s) to include (e.g. [\"**/*.ts\"]); exclude — glob pattern(s) to exclude",
     };
   }
-}
-
-async function walk(root: string, rel: string): Promise<string[]> {
-  const entries = await fs.promises.readdir(path.join(root, rel), { withFileTypes: true });
-  entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  const files: string[] = [];
-  for (const entry of entries) {
-    const child = rel ? `${rel}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) {
-      if (entry.name === ".git" || entry.name === "node_modules") continue;
-      files.push(...(await walk(root, child)));
-    } else if (entry.isFile()) {
-      files.push(child);
-    }
-  }
-  return files;
-}
-
-function matchGlob(pattern: string, filePath: string): boolean {
-  const p = pattern.replace(/\\/g, "/");
-  const f = filePath.replace(/\\/g, "/");
-  let regex = "";
-  let i = 0;
-  while (i < p.length) {
-    if (p.charAt(i) === "*" && p.charAt(i + 1) === "*") {
-      if (p.charAt(i + 2) === "/") {
-        regex += "(?:.+/)?"; // **/ = zero or more path segments
-        i += 3;
-      } else {
-        regex += ".*"; // ** at end
-        i += 2;
-      }
-    } else if (p.charAt(i) === "*") {
-      regex += "[^/]*";
-      i++;
-    } else {
-      regex += p.charAt(i).replace(/[.+^${}()|[\]\\]/g, "\\$&");
-      i++;
-    }
-  }
-  return new RegExp(`^${regex}$`).test(f);
 }

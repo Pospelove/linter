@@ -26,6 +26,7 @@ import { FileSyncCheck } from "./checks/file-sync-check.js";
 import { AllFilesSource } from "./file-sources/all-files-source.js";
 import { StagedFilesSource } from "./file-sources/staged-files-source.js";
 import { DiffBaseSource } from "./file-sources/diff-base-source.js";
+import { FileSystemSource } from "./file-sources/file-system-source.js";
 
 export const builtinChecks = {
   CrlfCheck,
@@ -49,6 +50,7 @@ export const builtinFileSources = {
   AllFilesSource,
   StagedFilesSource,
   DiffBaseSource,
+  FileSystemSource,
 };
 
 export const builtinRegistry = {
