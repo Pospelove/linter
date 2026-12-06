@@ -36,10 +36,15 @@ export const defineIntegrationTest = (name, define) => {
   let expectedStderr = "";
   let expectedExitCode = 0;
   const expectedFiles = new Map();
+  let git = true;
 
   const test = {
     addFixtureFile(filePath, content) {
       files.set(ensureRelativePath(filePath), fixtureContent(content));
+      return test;
+    },
+    withoutGit() {
+      git = false;
       return test;
     },
     setArgs(...nextArgs) {
@@ -66,5 +71,5 @@ export const defineIntegrationTest = (name, define) => {
   };
 
   define(test);
-  return { name, files, args, expectedStdout, expectedStderr, expectedExitCode, expectedFiles };
+  return { name, files, git, args, expectedStdout, expectedStderr, expectedExitCode, expectedFiles };
 };

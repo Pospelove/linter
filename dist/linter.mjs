@@ -26762,9 +26762,7 @@ var AllFilesSource = class extends BaseFileSource {
     this.name = "All tracked files";
   }
   async resolve() {
-    const git = esm_default(this.repoRoot);
-    const output = await git.raw(["ls-files"]);
-    const files = output.split("\n").filter((f) => f.trim() !== "").filter((rel) => {
+    const files = (await this.#listFiles()).filter((rel) => {
       if (this.#includePatterns.length > 0 && !this.#includePatterns.some((p) => matchGlob(p, rel))) return false;
       if (this.#excludePatterns.some((p) => matchGlob(p, rel))) return false;
       return true;
@@ -26781,14 +26779,40 @@ var AllFilesSource = class extends BaseFileSource {
     );
     return existing.filter((filePath) => filePath !== null);
   }
+  // Without git (a docker build whose context has no .git): every file under
+  // the root but .git and node_modules.
+  async #listFiles() {
+    try {
+      const output = await esm_default(this.repoRoot).raw(["ls-files"]);
+      return output.split("\n").filter((f) => f.trim() !== "");
+    } catch {
+      this.name = "All files (no git)";
+      return walk(this.repoRoot, "");
+    }
+  }
   static getHelp() {
     return {
       name: "AllFilesSource",
-      description: "All git-tracked files in the repo. Typical use: manual full-repo check.",
+      description: "All git-tracked files in the repo (without git: all files but .git and node_modules). Typical use: manual full-repo check.",
       options: 'include \u2014 glob pattern(s) to include (e.g. ["**/*.ts"]); exclude \u2014 glob pattern(s) to exclude'
     };
   }
 };
+async function walk(root, rel) {
+  const entries = await fs18.promises.readdir(path15.join(root, rel), { withFileTypes: true });
+  entries.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  const files = [];
+  for (const entry of entries) {
+    const child = rel ? `${rel}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      if (entry.name === ".git" || entry.name === "node_modules") continue;
+      files.push(...await walk(root, child));
+    } else if (entry.isFile()) {
+      files.push(child);
+    }
+  }
+  return files;
+}
 function matchGlob(pattern, filePath) {
   const p = pattern.replace(/\\/g, "/");
   const f = filePath.replace(/\\/g, "/");
@@ -26952,7 +26976,7 @@ var builtinRegistry = {
 // linter.ts
 var __filename = fileURLToPath(import.meta.url);
 var LINTER_VERSION = true ? "0.0.1" : "dev";
-var LINTER_COMMIT = true ? "1c9d25f" : "unknown";
+var LINTER_COMMIT = true ? "b4712b9" : "unknown";
 var UPGRADE_URL = "https://raw.githubusercontent.com/skyrim-multiplayer/linter/main/dist/linter.mjs";
 var YARN_INSTALL_SPEC = "https://github.com/skyrim-multiplayer/linter#main";
 var getRepoRoot = () => {
