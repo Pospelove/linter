@@ -105,13 +105,13 @@ const writeFixtureFiles = (tmpDir, files) => {
 
 const runOne = (test) => {
   const {
-    name, files, args, expectedStdout, expectedStderr, expectedExitCode, expectedFiles,
+    name, files, git, args, expectedStdout, expectedStderr, expectedExitCode, expectedFiles,
   } = test;
 
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `linter-it-${name}-`));
   try {
     writeFixtureFiles(tmpDir, files);
-    initGitRepo(tmpDir);
+    if (git) initGitRepo(tmpDir);
 
     const res = spawnSync("node", [LINTER, ...args], {
       cwd: tmpDir,
